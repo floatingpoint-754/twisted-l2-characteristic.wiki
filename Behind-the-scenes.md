@@ -43,4 +43,4 @@ SageMath supports arithmetic in $\mathbb Q[G]$, but some computations require an
 which is impractical or even impossible in general. So we represent our chain complexes as matrices over $\mathbb Q[F]$, where $F$ is a free group over the generators of $G$.
 
 SageMath has two kinds of free groups: `FreeGroup(n)`, using GAP, and `Groups().free(IntegerRange(n))`, which is the native `IndexedFreeGroup`.
-For performance reasons all chain complexes get converted to the latter kind, using the method `to_indexed_free_group`.
+For performance reasons we convert all chain complexes to the latter kind, using the method `to_indexed_free_group`.
