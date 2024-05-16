@@ -27,3 +27,20 @@ An example of a face lattice for a $2$-sphere obtained by doubling a triangle al
     []
 ]
 ```
+
+## Equivariant chain complexes
+
+The main algorithm needs to manipulate chain complexes of universal covers of spaces. Concretely, they are lists of matrices over the group algebra $\mathbb Q[G]$, where $G$ is the fundamental group of our space.
+
+We use the convention where matrices act by right multiplication, so that such a chain complex `cc` may look like this:
+
+- `cc[0]` (first differential): a $4\times 1$ matrix;
+- `cc[1]` (second differential): a $5\times 4$ matrix;
+- `cc[2]` (third differential): a $2\times 5$ matrix;
+- and so on.
+
+SageMath supports arithmetic in $\mathbb Q[G]$, but some computations require an equality test between elements of $G$ (the [_word problem_](https://en.wikipedia.org/wiki/Word_problem_(mathematics)#The_word_problem_for_groups)),
+which is impractical or even impossible in general. So we represent our chain complexes as matrices over $\mathbb Q[F]$, where $F$ is a free group over the generators of $G$.
+
+SageMath has two kinds of free group: `FreeGroup(n)`, using GAP, and `Groups().free(IntegerRange(n))`, which is the native `IndexedFreeGroup`.
+For performance reasons all chain complexes get converted to the latter kind, using the method `to_indexed_free_group`.
