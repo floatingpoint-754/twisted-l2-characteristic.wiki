@@ -52,7 +52,7 @@ fl = twisted_l2.regina_tri_to_face_lattice(tri, ideal=True)
 
 > **_Note:_** The object `fl` is a _face lattice_ (see [Behind the scenes](Behind-the-scenes#face-lattices) for more details).
 
-You can still use the algorithm in other cases (e.g. free-by-cyclic groups, dimension $\ge 5$), if you have the face lattice of your CW complex. From this object you can obtain `G` and `cc`:
+You can still use the algorithm in other cases (e.g. [free-by-cyclic groups](#free-by-cyclic-groups), dimension $\ge 5$), if you have the face lattice of your CW complex. From this object you can obtain `G` and `cc`:
 
 ```python
 twisted_l2.load_hap()
@@ -64,3 +64,26 @@ cc = twisted_l2.get_differentials(chain_complex)
 ```
 
 > **_Note:_** The convention here is that `chain_complex` is a wrapper around a GAP object, which contains the matrices of the differentials (along with more information), while `cc` is simply a list of matrices that can be passed to `twisted_l2_characteristic`.
+
+## Free-by-cyclic groups
+
+The class `FreeByCyclic` provides a way to create random examples of free-by-cyclic groups:
+
+```python
+from twisted_l2 import FreeByCyclic
+f, phi, inv = FreeByCyclic.random_automorphism(3, length=20, seed=int(3219093496288654859), print_latex=True)
+```
+
+Here `f` is a free group and `phi` is an automorphism of `f` with inverse `inv`. The argument `seed` allows the consistent contruction of a specific example. To find more examples, `seed` can be omitted: a random value will be chosen, which is saved in `FreeByCyclic.random_automorphism.seed`. Finally, `print_latex` prints a LaTeX-formatted definition of `phi`, in terms of the generators $\tau_i$, $\sigma_{i,j}$, $\eta_{i,j}$. In this case, the output is $\eta_{2,1} \cdot \sigma_{1,3} \cdot \eta_{2,1} \cdot \eta_{3,2} \cdot \eta_{3,1}$.
+
+There are two main ways to make an equivariant chain complex for (the classifying space of) a free-by-cyclic group. The first, and by far the simplest, is to notice that an equivariant chain complex for $K(G, 1)$ is the same as a free $\mathbb Z[G]$-resolution of $\mathbb Z$. We can use the HAP function `ResolutionAsphericalPresentation` and obtain it directly, as shown in the notebooks `free-by-cyclic-1.ipynb` and `free-by-cyclic-2.ipynb`.
+
+The second is to create an instance of `FreeByCyclic`, make its face lattice, and then proceed as [before](#how-to-compute-g-and-cc):
+
+```python
+fbc = FreeByCyclic(f, phi)
+fl = twisted_l2.face_lattice_to_hap(fbc.make_fl())
+```
+
+This method usually generates more complicated chain complexes, and has the disadvantage of losing track of which group element is the stable letter (since the fundamental group is computed anew); this information can be retrieved, but it's somewhat tricky.
+This method is also provided in the two notebooks for illustration purposes.
