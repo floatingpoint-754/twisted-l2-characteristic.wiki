@@ -76,7 +76,7 @@ f, phi, inv = FreeByCyclic.random_automorphism(3, length=20,
                                                print_latex=True)
 ```
 
-Here `f` is a free group and `phi` is an automorphism of `f` with inverse `inv`. The argument `seed` allows the consistent contruction of a specific example. To find more examples, `seed` can be omitted: a random value will be chosen, which is saved in `FreeByCyclic.random_automorphism.seed`. Finally, `print_latex` prints a LaTeX-formatted definition of `phi`, in terms of the generators $\tau_i$, $\sigma_{i,j}$, $\eta_{i,j}$. In this case, the output is $\eta_{2,1} \cdot \sigma_{1,3} \cdot \eta_{2,1} \cdot \eta_{3,2} \cdot \eta_{3,1}$.
+Here `f` is a free group and `phi` is an automorphism of `f` with inverse `inv`. The argument `seed` allows the consistent construction of a specific example. To find new examples, `seed` can be omitted: a random value will be chosen, which is saved in `FreeByCyclic.random_automorphism.seed`. Finally, `print_latex` prints a LaTeX-formatted definition of `phi`, in terms of the generators $\tau_i$, $\sigma_{i,j}$, $\eta_{i,j}$. In this case, the output is $\eta_{2,1} \cdot \sigma_{1,3} \cdot \eta_{2,1} \cdot \eta_{3,2} \cdot \eta_{3,1}$.
 
 There are two main ways to make an equivariant chain complex for (the classifying space of) a free-by-cyclic group.
 
