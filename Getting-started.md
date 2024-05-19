@@ -71,12 +71,16 @@ The class `FreeByCyclic` provides a way to create random examples of free-by-cyc
 
 ```python
 from twisted_l2 import FreeByCyclic
-f, phi, inv = FreeByCyclic.random_automorphism(3, length=20, seed=int(3219093496288654859), print_latex=True)
+f, phi, inv = FreeByCyclic.random_automorphism(3, length=20,
+                                               seed=int(3219093496288654859),
+                                               print_latex=True)
 ```
 
 Here `f` is a free group and `phi` is an automorphism of `f` with inverse `inv`. The argument `seed` allows the consistent contruction of a specific example. To find more examples, `seed` can be omitted: a random value will be chosen, which is saved in `FreeByCyclic.random_automorphism.seed`. Finally, `print_latex` prints a LaTeX-formatted definition of `phi`, in terms of the generators $\tau_i$, $\sigma_{i,j}$, $\eta_{i,j}$. In this case, the output is $\eta_{2,1} \cdot \sigma_{1,3} \cdot \eta_{2,1} \cdot \eta_{3,2} \cdot \eta_{3,1}$.
 
-There are two main ways to make an equivariant chain complex for (the classifying space of) a free-by-cyclic group. The first, and by far the simplest, is to notice that an equivariant chain complex for $K(G, 1)$ is the same as a free $\mathbb Z[G]$-resolution of $\mathbb Z$. We can use the HAP function `ResolutionAsphericalPresentation` and obtain it directly, as shown in the notebooks `free-by-cyclic-1.ipynb` and `free-by-cyclic-2.ipynb`.
+There are two main ways to make an equivariant chain complex for (the classifying space of) a free-by-cyclic group.
+
+The first, and by far the simplest, is to notice that an equivariant chain complex for $K(G, 1)$ is the same as a free $\mathbb Z[G]$-resolution of $\mathbb Z$. We can use the HAP function `ResolutionAsphericalPresentation` and obtain it directly, as shown in the notebooks `free-by-cyclic-1.ipynb` and `free-by-cyclic-2.ipynb`.
 
 The second is to create an instance of `FreeByCyclic`, make its face lattice, and then proceed as [before](#how-to-compute-g-and-cc):
 
