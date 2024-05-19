@@ -80,7 +80,7 @@ Here `f` is a free group and `phi` is an automorphism of `f` with inverse `inv`.
 
 There are two main ways to make an equivariant chain complex for (the classifying space of) a free-by-cyclic group.
 
-The first, and by far the simplest, is to notice that an equivariant chain complex for $K(G, 1)$ is the same as a free $\mathbb Z[G]$-resolution of $\mathbb Z$. We can use the HAP function `ResolutionAsphericalPresentation` and obtain it directly, as shown in the notebooks `free-by-cyclic-1.ipynb` and `free-by-cyclic-2.ipynb`.
+The first, and by far the simplest, uses the fact that an equivariant chain complex for $K(G, 1)$ is the same as a free $\mathbb Z[G]$-resolution of $\mathbb Z$. We can use the HAP function `ResolutionAsphericalPresentation` and obtain it directly, as shown in the notebooks `free-by-cyclic-1.ipynb` and `free-by-cyclic-2.ipynb`.
 
 The second is to create an instance of `FreeByCyclic`, make its face lattice, and then proceed as [before](#how-to-compute-g-and-cc):
 
