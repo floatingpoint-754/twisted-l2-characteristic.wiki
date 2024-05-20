@@ -44,3 +44,38 @@ which is impractical or even impossible in general. So we represent our chain co
 
 SageMath has two kinds of free groups: `FreeGroup(n)`, using GAP, and `Groups().free(IntegerRange(n))`, which is the native `IndexedFreeGroup`.
 For performance reasons we use the latter.
+
+## The GAP interface
+
+Sage has a seamless interface to GAP which encapsulates GAP objects into _wrappers_. GAP functions (e.g. `AbelianInvariants`) are available as members of the `libgap` object:
+
+```python
+G                             # Sage group
+libgap(G)                     # G as a GAP group
+libgap.AbelianInvariants(G)  
+libgap(G).AbelianInvariants() # alternate syntax
+```
+
+Wrappers of GAP lists, integers, etc. can be converted to equivalent Sage/Python objects by calling `.sage()`.
+GAP _records_ are the equivalent of Python dictionaries and their members can be accessed as `record["member"]` in Sage.
+
+A problem arises with the so-called _component objects_. These are similar to Python class instances, but their members are accessed in GAP as `obj!.member`. Sage has no equivalent syntax, so we provide a utility function:
+
+```python
+twisted_l2.gap_member = libgap.eval("function(obj, str) return obj!.(str); end;")
+```
+
+so we can call `gap_member(obj, "member")` on the wrapper. This can still be cumbersome when many member accesses are needed, so we provide a class `ComponentObjectWrapper` that converts the component object to a Python object with members, as follows:
+
+```python
+# Before
+gap_member(obj, "member1")
+gap_member(obj, "member2")
+...
+# After
+wrap = twisted_l2.ComponentObjectWrapper(obj)
+wrap.member1
+wrap.member2
+...
+```
+This class is not recursive, so if `member1` is itself a component object, we have to access its members as `gap_member(wrap.member1, "member11")`.
